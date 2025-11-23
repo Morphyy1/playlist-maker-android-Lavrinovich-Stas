@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import android.widget.Toast
+import android.content.Intent
 
 
 class MenuAdapter(private val items: List<MenuItem>) : RecyclerView.Adapter<MenuAdapter.ViewHolder>() {
@@ -28,7 +28,9 @@ class MenuAdapter(private val items: List<MenuItem>) : RecyclerView.Adapter<Menu
         holder.title.text = item.title
 
         holder.itemView.setOnClickListener {
-            Toast.makeText(holder.itemView.context, "Клик: ${item.title}", Toast.LENGTH_SHORT).show()
+            val context = holder.itemView.context
+
+            item.targetActivity?.let {activityClass -> context.startActivity(Intent(context, activityClass))}
         }
     }
 

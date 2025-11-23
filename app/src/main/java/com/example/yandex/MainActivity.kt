@@ -24,10 +24,10 @@ class MainActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
 
         val menuItems = mutableListOf<MenuItem>(
-            MenuItem("Поиск", R.drawable.search),
-            MenuItem("Плейлисты", R.drawable.playlist),
-            MenuItem("Избранное", R.drawable.favorite),
-            MenuItem("Настройки", R.drawable.settings),
+            MenuItem("Поиск", R.drawable.search, SearchActivity:: class.java),
+            MenuItem("Плейлисты", R.drawable.playlist, null),
+            MenuItem("Избранное", R.drawable.favorite, null),
+            MenuItem("Настройки", R.drawable.settings, SettingsActivity::class.java)
         )
 
         recyclerView.adapter = MenuAdapter(menuItems)
