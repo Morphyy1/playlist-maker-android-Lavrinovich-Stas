@@ -5,8 +5,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.yandex.creator.Creator
+import kotlinx.coroutines.launch
 
 
 class MainActivity : AppCompatActivity() {
@@ -25,11 +28,18 @@ class MainActivity : AppCompatActivity() {
 
         val menuItems = mutableListOf<MenuItem>(
             MenuItem("Поиск", R.drawable.search, SearchActivity:: class.java),
-            MenuItem("Плейлисты", R.drawable.playlist, null),
+            MenuItem("Плейлисты", R.drawable.playlist, AllTracksActivity::class.java),
             MenuItem("Избранное", R.drawable.favorite, null),
             MenuItem("Настройки", R.drawable.settings, SettingsActivity::class.java)
         )
 
         recyclerView.adapter = MenuAdapter(menuItems)
+
+        lifecycleScope.launch {
+            val repo = Creator.getTracksRepository()
+            val tracks = repo.searchTracks("кино") // ← явно передайте "кино"
+            println("Найдено: ${tracks.size} треков")
+            tracks.forEach { println("🎶 ${it.trackName}") }
+        }
     }
 }
