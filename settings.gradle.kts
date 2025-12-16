@@ -9,6 +9,13 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+        plugins {
+            // Убедитесь, что Kotlin и Compose Compiler ссылаются на правильные версии
+            val kotlinVersion = "2.0.21"
+            id("org.jetbrains.kotlin.android") version kotlinVersion
+            id("org.jetbrains.kotlin.plugin.compose") version kotlinVersion // ✅ ВАЖНО!
+
+        }
     }
 }
 dependencyResolutionManagement {

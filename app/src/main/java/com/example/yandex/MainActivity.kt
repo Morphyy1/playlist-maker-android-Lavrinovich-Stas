@@ -35,9 +35,11 @@ class MainActivity : AppCompatActivity() {
 
         recyclerView.adapter = MenuAdapter(menuItems)
 
+
+        // Проверка поиска песен и иполнителей
         lifecycleScope.launch {
             val repo = Creator.getTracksRepository()
-            val tracks = repo.searchTracks("кино") // ← явно передайте "кино"
+            val tracks = repo.searchTracks("кино")
             println("Найдено: ${tracks.size} треков")
             tracks.forEach { println("🎶 ${it.trackName}") }
         }
