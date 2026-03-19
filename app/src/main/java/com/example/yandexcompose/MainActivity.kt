@@ -17,13 +17,8 @@ import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.platform.LocalContext
-
-
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.runtime.*
 import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
@@ -31,67 +26,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
-            /*PlaylistHost()*/
-            PlaylistMakerApp()
+            PlaylistHost()
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlaylistMakerApp() {
-    val showBottomSheet = remember { mutableStateOf(false) }
-
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = { showBottomSheet.value = true },
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Добавить"
-                )
-            }
-        },
-        floatingActionButtonPosition = FabPosition.End
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            Text(
-                text = "Нажмите на +",
-                modifier = Modifier.align(androidx.compose.ui.Alignment.Center)
-            )
-        }
-
-        if (showBottomSheet.value) {
-            ModalBottomSheet(
-                onDismissRequest = { showBottomSheet.value = false }
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "Это панель BottomSheet",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-        }
-    }
-}
-
-/*@Composable
 fun PlaylistMakerApp(
     onSearchClick: () -> Unit,
+    onPlaylistsClick: () -> Unit,
+    onFavoritesClick: () -> Unit,
     onSettingsClick: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -123,12 +67,12 @@ fun PlaylistMakerApp(
                 MenuItem(
                     icon = Icons.Default.PlaylistPlay,
                     title = "Плейлисты",
-                    onClick = { }
+                    onClick = onPlaylistsClick
                 )
                 MenuItem(
                     icon = Icons.Default.Favorite,
                     title = "Избранное",
-                    onClick = { }
+                    onClick = onFavoritesClick
                 )
                 MenuItem(
                     icon = Icons.Default.Settings,
@@ -138,4 +82,4 @@ fun PlaylistMakerApp(
             }
         }
     }
-}*/
+}

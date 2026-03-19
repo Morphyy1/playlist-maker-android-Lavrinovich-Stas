@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.yandexcompose.domain.Track
 
 @Composable
 fun PlaylistHost() {
@@ -16,6 +17,8 @@ fun PlaylistHost() {
         composable(Screen.Main.route) {
             PlaylistMakerApp(
                 onSearchClick = { navController.navigate(Screen.Search.route) },
+                onPlaylistsClick = { navController.navigate(Screen.Playlists.route) },
+                onFavoritesClick = { navController.navigate(Screen.Favorites.route) },
                 onSettingsClick = { navController.navigate(Screen.Settings.route) }
             )
         }
@@ -24,10 +27,22 @@ fun PlaylistHost() {
                 onBackClick = { navController.popBackStack() }
             )
         }
-        composable(Screen.Settings.route) {
-            SettingsScreen(
-                onBackClick = { navController.popBackStack() }
+        composable(Screen.Playlists.route) {
+            PlaylistsScreen(
+                onBackClick = { navController.popBackStack() },
+                onAddPlaylistClick = { navController.navigate(Screen.NewPlaylist.route) }
             )
+        }
+        composable(Screen.NewPlaylist.route) {
+            NewPlaylistScreen(
+                onBackClick = { navController.popBackStack() },
+                onSave = { name, desc ->
+                    navController.popBackStack()
+                }
+            )
+        }
+        composable(Screen.Settings.route) {
+            SettingsScreen(onBackClick = { navController.popBackStack() })
         }
     }
 }
