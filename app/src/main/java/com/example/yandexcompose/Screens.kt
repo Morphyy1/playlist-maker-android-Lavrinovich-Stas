@@ -7,5 +7,5 @@ sealed class Screen(val route: String) {
     object Favorites : Screen("favorites")
     object NewPlaylist : Screen("new_playlist")
     object Settings : Screen("settings")
-    data class TrackDetail(val id: Long) : Screen("track_detail/{$id}")
+    object TrackDetail : Screen("track_detail")
 }

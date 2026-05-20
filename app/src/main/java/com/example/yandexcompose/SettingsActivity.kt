@@ -1,6 +1,5 @@
 package com.example.yandexcompose
 
-import com.example.yandexcompose.R
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -45,7 +44,6 @@ fun SettingsScreen(
             .padding(16.dp)
             .padding(top = 30.dp)
     ) {
-        // Заголовок с кнопкой "Назад"
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -84,7 +82,6 @@ fun SettingsScreen(
         Divider(color = Color.LightGray.copy(alpha = 0.6f))
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Поделиться приложением
         SettingItem(
             title = shareAppTitle,
             icon = Icons.Default.Share
@@ -96,7 +93,6 @@ fun SettingsScreen(
             context.startActivity(Intent.createChooser(shareIntent, shareAppTitle))
         }
 
-        // Написать в поддержку
         SettingItem(
             title = writeToSupportTitle,
             icon = Icons.Default.Help
@@ -113,7 +109,6 @@ fun SettingsScreen(
             context.startActivity(Intent.createChooser(intent, writeToSupportTitle))
         }
 
-        // Пользовательское соглашение
         SettingItem(
             title = userAgreementTitle,
             icon = Icons.Default.ChevronRight

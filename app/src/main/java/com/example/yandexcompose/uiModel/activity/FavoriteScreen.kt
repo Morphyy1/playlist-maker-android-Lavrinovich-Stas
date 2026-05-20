@@ -11,18 +11,18 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.yandexcompose.FavoritesViewModel
-import com.example.yandexcompose.domain.Track
-import com.example.yandexcompose.TrackItem
+import com.example.yandexcompose.domain.CurrentTrackState
+import com.example.yandexcompose.uiModel.activity.TrackItem
+import com.example.yandexcompose.uiModel.search.SearchViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(
     onBackClick: () -> Unit,
-    viewModel: FavoritesViewModel = viewModel()
+    viewModel: SearchViewModel = viewModel()
 ) {
-    val tracks by viewModel.favoriteTracks.collectAsState()
+    val favoriteTracks by viewModel.favoriteTracks.collectAsState()
 
     Scaffold(
         topBar = {
@@ -30,14 +30,19 @@ fun FavoritesScreen(
                 title = { Text("Избранное") },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Назад")
+                        Icon(Icons.AutoMirrored.Default.ArrowBack, "Назад")
                     }
                 }
             )
         }
     ) { padding ->
-        if (tracks.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        if (favoriteTracks.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center
+            ) {
                 Text("Нет избранных треков")
             }
         } else {
@@ -47,6 +52,19 @@ fun FavoritesScreen(
                     .padding(padding)
                     .padding(16.dp)
             ) {
+                items(favoriteTracks) { track ->
+                    TrackItem(
+                        track = track,
+                        onClick = {
+                            CurrentTrackState.currentTrack = track
+                            // navController.navigate("track_detail")
+                        },
+                        onToggleFavorite = { isFavorite ->
+                            viewModel.toggleFavorite(track, isFavorite)
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
             }
         }
     }

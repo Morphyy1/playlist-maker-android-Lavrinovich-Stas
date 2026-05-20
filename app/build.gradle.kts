@@ -48,6 +48,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.room3.common.jvm)
+    implementation(libs.androidx.room3.runtime)
     val composeBom = platform("androidx.compose:compose-bom:2023.10.01")
 
     implementation(composeBom)
@@ -66,6 +68,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.5")
+
+    implementation("androidx.datastore:datastore-preferences:1.0.0")
 
 
     implementation("androidx.core:core-ktx:1.13.0")

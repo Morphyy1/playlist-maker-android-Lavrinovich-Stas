@@ -1,6 +1,7 @@
-package com.example.yandexcompose
+package com.example.yandexcompose.uiModel.activity
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -10,20 +11,27 @@ import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.yandexcompose.domain.CurrentTrackState
 import com.example.yandexcompose.uiModel.search.SearchViewModel
 import com.example.yandexcompose.domain.Track
+
 
 @Composable
 fun SearchScreen(
     onBackClick: () -> Unit,
+    onTrackClick: (Track) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SearchViewModel = viewModel()
 ) {
@@ -114,7 +122,6 @@ fun SearchScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Отображение результатов
         val results by viewModel.searchResults.collectAsState()
         val isLoading by viewModel.isLoading.collectAsState()
 
@@ -144,7 +151,17 @@ fun SearchScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(results) { track ->
-                    TrackItem(track)
+                    TrackItem(
+                        track = track,
+                        onClick = {
+                            CurrentTrackState.currentTrack = track
+                            onTrackClick(track)
+                        },
+                        onToggleFavorite = { isFavorite ->
+                            viewModel.toggleFavorite(track, isFavorite)
+                            viewModel.refreshFavorites()
+                        }
+                    )
                 }
             }
         }
@@ -152,22 +169,40 @@ fun SearchScreen(
 }
 
 @Composable
-fun TrackItem(track: Track) {
-    Column(
+fun TrackItem(
+    track: Track,
+    onClick: () -> Unit,
+    onToggleFavorite: (Boolean) -> Unit
+) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp)
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = track.trackName,
-            fontSize = 18.sp,
-            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-            color = MaterialTheme.colors.onSurface
-        )
-        Text(
-            text = "${track.artistName} • ${track.trackTime}",
-            fontSize = 14.sp,
-            color = MaterialTheme.colors.onSurface.copy(alpha = 0.7f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = track.trackName,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colors.onSurface
+            )
+            Text(
+                text = "${track.artistName} • ${track.trackTime}",
+                fontSize = 14.sp,
+                color = MaterialTheme.colors.onSurface.copy(alpha = 0.7f)
+            )
+        }
+        // Кнопка избранного
+        IconButton(onClick = {
+            onToggleFavorite(!track.favorite)
+        }) {
+            Icon(
+                imageVector = if (track.favorite) Icons.Filled.Favorite else Icons.Outlined.Favorite,
+                contentDescription = "Избранное",
+                tint = if (track.favorite) Color.Red else MaterialTheme.colors.onSurface
+            )
+        }
     }
 }

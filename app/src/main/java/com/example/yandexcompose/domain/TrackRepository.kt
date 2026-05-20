@@ -2,6 +2,7 @@ package com.example.yandexcompose.domain
 
 import kotlinx.coroutines.flow.Flow
 
+
 interface TracksRepository {
     suspend fun searchTracks(expression: String): List<Track>
     fun getFavoriteTracks(): Flow<List<Track>>

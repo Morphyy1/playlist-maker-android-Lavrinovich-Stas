@@ -1,11 +1,17 @@
 package com.example.yandexcompose.creator
 
-import com.example.yandexcompose.data.repository.RetrofitNetworkClient
+import android.content.Context
+import com.example.yandexcompose.data.AppDatabase
 import com.example.yandexcompose.data.repository.TracksRepositoryImpl
-import com.example.yandexcompose.data.repository.DatabaseMock
 import com.example.yandexcompose.data.repository.PlaylistsRepositoryImpl
+import com.example.yandexcompose.data.repository.SearchHistoryRepositoryImpl
+import com.example.yandexcompose.uiModel.search.SearchHistoryPreferences
 
-object AppContainer {
-    val tracksRepository = TracksRepositoryImpl(database = DatabaseMock)
-    val playlistsRepository = PlaylistsRepositoryImpl()
+class AppContainer(private val context: Context) {
+    private val database = AppDatabase.getDatabase(context)
+    private val searchHistoryPreferences = SearchHistoryPreferences(context)
+
+    val tracksRepository = TracksRepositoryImpl(database)
+    val playlistsRepository = PlaylistsRepositoryImpl(database)
+    val searchHistoryRepository = SearchHistoryRepositoryImpl(searchHistoryPreferences)
 }

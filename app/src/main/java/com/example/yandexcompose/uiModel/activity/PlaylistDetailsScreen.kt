@@ -1,7 +1,9 @@
-package com.example.yandexcompose
+package com.example.yandexcompose.uiModel.activity
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -14,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.example.yandexcompose.domain.Track
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -27,7 +30,7 @@ fun PlaylistDetailsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("") },
+                title = { Text(playlist.name) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, "Назад")
@@ -65,6 +68,22 @@ fun PlaylistDetailsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
+            Spacer(Modifier.height(24.dp))
+
+            if (playlist.tracks.isEmpty()) {
+                Text(
+                    text = "Плейлист пуст",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                LazyColumn {
+                    items(playlist.tracks) { track ->
+                        TrackItemInPlaylist(track = track)
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+                }
+            }
+
             if (showMenu) {
                 ModalBottomSheet(
                     onDismissRequest = { showMenu = false }
@@ -79,6 +98,7 @@ fun PlaylistDetailsScreen(
                                     // Реализация поделиться
                                 }
                         )
+                        Divider(modifier = Modifier.padding(vertical = 8.dp))
                         Text(
                             text = "Редактировать информацию",
                             modifier = Modifier
@@ -88,6 +108,7 @@ fun PlaylistDetailsScreen(
                                     // Реализация редактирования
                                 }
                         )
+                        Divider(modifier = Modifier.padding(vertical = 8.dp))
                         Text(
                             text = "Удалить плейлист",
                             modifier = Modifier
@@ -95,7 +116,6 @@ fun PlaylistDetailsScreen(
                                 .clickable {
                                     showMenu = false
                                     // Реализация удаления
-
                                 },
                             color = MaterialTheme.colorScheme.error
                         )
@@ -103,5 +123,23 @@ fun PlaylistDetailsScreen(
                 }
             }
         }
+    }
+}
+@Composable
+fun TrackItemInPlaylist(track: Track) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+    ) {
+        Text(
+            text = track.trackName,
+            style = MaterialTheme.typography.titleMedium
+        )
+        Text(
+            text = "${track.artistName} • ${track.trackTime}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

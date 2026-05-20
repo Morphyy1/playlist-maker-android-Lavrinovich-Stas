@@ -1,25 +1,68 @@
 package com.example.yandexcompose.data.repository
 
+import com.example.yandexcompose.Entities.TrackEntity
+import com.example.yandexcompose.data.AppDatabase
 import com.example.yandexcompose.domain.Track
 import com.example.yandexcompose.domain.TracksRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 
+class TracksRepositoryImpl(
+    private val database: AppDatabase
+) : TracksRepository {
+    private val trackDao = database.trackDao()
 
-class TracksRepositoryImpl(private val database: DatabaseMock) : TracksRepository {
     override suspend fun searchTracks(expression: String): List<Track> {
-        return database.searchTracks(expression)
+        return trackDao.searchTracks(expression).map { entity ->
+            Track(
+                id = entity.id,
+                trackName = entity.trackName,
+                artistName = entity.artistName,
+                trackTime = entity.trackTime,
+                favorite = entity.favorite,
+                playlistId = entity.playlistId
+            )
+        }
     }
 
     override fun getFavoriteTracks(): Flow<List<Track>> {
-        return flow { emit(database.getFavoriteTracks()) }
+        return trackDao.getFavoriteTracks().map { entities ->
+            entities.map { entity ->
+                Track(
+                    id = entity.id,
+                    trackName = entity.trackName,
+                    artistName = entity.artistName,
+                    trackTime = entity.trackTime,
+                    favorite = entity.favorite,
+                    playlistId = entity.playlistId
+                )
+            }
+        }
     }
 
     override suspend fun addToPlaylist(track: Track, playlistId: Long) {
-        database.addTrackToPlaylist(track, playlistId)
+        trackDao.insertTrack(
+            TrackEntity(
+                id = track.id,
+                trackName = track.trackName,
+                artistName = track.artistName,
+                trackTime = track.trackTime,
+                favorite = track.favorite,
+                playlistId = playlistId
+            )
+        )
     }
 
     override suspend fun toggleFavorite(track: Track, isFavorite: Boolean) {
-        database.toggleFavorite(track, isFavorite)
+        trackDao.updateTrack(
+            TrackEntity(
+                id = track.id,
+                trackName = track.trackName,
+                artistName = track.artistName,
+                trackTime = track.trackTime,
+                favorite = isFavorite,
+                playlistId = track.playlistId
+            )
+        )
     }
 }
